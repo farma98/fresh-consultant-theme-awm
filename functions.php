@@ -32,6 +32,7 @@ $fc_includes = array(
 	'/inc/cpt-pelatihan.php',
 	'/inc/meta-pelatihan.php',
 	'/inc/cpt-pendaftaran.php',
+	'/inc/ajax-handlers.php',
 	'/inc/seeder.php',
 );
 

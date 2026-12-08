@@ -58,6 +58,7 @@ function fc_enqueue_assets() {
 		array(
 			'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 			'homeUrl' => home_url( '/' ),
+			'nonce'   => wp_create_nonce( 'fc_ajax_nonce' ),
 		)
 	);
 }

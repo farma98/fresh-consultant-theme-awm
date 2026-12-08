@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 520" fill="none" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="heroSky" x1="0" y1="0" x2="1440" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b1f3a"/>
+      <stop offset="55%" stop-color="#16355e"/>
+      <stop offset="100%" stop-color="#224b7d"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="520" fill="url(#heroSky)"/>
+  <!-- Architectural & Industrial Truss Background -->
+  <g stroke="#93c5fd" stroke-opacity="0.14" stroke-width="2">
+    <line x1="0" y1="90" x2="1440" y2="90"/>
+    <line x1="0" y1="150" x2="1440" y2="150"/>
+    <path d="M40 90 L110 150 L180 90 L250 150 L320 90 L390 150 L460 90 L530 150 L600 90 L670 150 L740 90 L810 150 L880 90 L950 150 L1020 90 L1090 150 L1160 90 L1230 150 L1300 90 L1370 150 L1440 90"/>
+  </g>
+  <polygon points="620,0 1440,0 1440,520 420,520" fill="url(#beam)"/>
+  <!-- Industrial Columns -->
+  <rect x="820" y="60" width="28" height="460" fill="#0f2744" fill-opacity="0.7"/>
+  <rect x="1160" y="40" width="34" height="480" fill="#0f2744" fill-opacity="0.65"/>
+  <!-- Left Engineer (Vest & Helmet) -->
+  <g transform="translate(650, 96)">
+    <path d="M55 210 C55 155, 225 155, 225 210 L248 424 L32 424 Z" fill="#1e293b"/>
+    <path d="M68 188 L212 188 L228 424 L52 424 Z" fill="#84cc16" fill-opacity="0.88"/>
+    <rect x="64" y="254" width="152" height="18" rx="4" fill="#e2e8f0" fill-opacity="0.85"/>
+    <rect x="60" y="302" width="160" height="18" rx="4" fill="#e2e8f0" fill-opacity="0.85"/>
+    <circle cx="140" cy="112" r="48" fill="#fed7aa" fill-opacity="0.9"/>
+    <path d="M84 98 C84 44, 196 44, 196 98 Z" fill="#f8fafc"/>
+    <rect x="74" y="92" width="132" height="13" rx="6.5" fill="#e2e8f0"/>
+  </g>
+  <!-- Right Engineer (Blazer & White Helmet) -->
+  <g transform="translate(885, 118)">
+    <path d="M48 195 C48 145, 212 145, 212 195 L234 402 L26 402 Z" fill="#0f172a"/>
+    <path d="M98 180 L162 180 L150 320 L110 320 Z" fill="#e2e8f0" fill-opacity="0.9"/>
+    <circle cx="130" cy="102" r="44" fill="#ffedd5" fill-opacity="0.92"/>
+    <path d="M78 90 C78 40, 182 40, 182 90 Z" fill="#ffffff"/>
+    <rect x="68" y="84" width="124" height="12" rx="6" fill="#cbd5e1"/>
+    <!-- Clipboard / Tablet -->
+    <rect x="-10" y="258" width="170" height="114" rx="10" fill="#ffffff" fill-opacity="0.94"/>
+    <rect x="12" y="280" width="96" height="8" rx="4" fill="#94a3b8"/>
+    <rect x="12" y="300" width="126" height="8" rx="4" fill="#cbd5e1"/>
+    <rect x="12" y="320" width="84" height="8" rx="4" fill="#cbd5e1"/>
+  </g>
+</svg>
