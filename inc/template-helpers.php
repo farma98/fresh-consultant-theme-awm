@@ -30,14 +30,28 @@ function fc_render_brand_logo( $variant = 'dark' ) {
 }
 
 /**
+ * Mengembalikan URL halaman berdasarkan slug dengan fallback home_url.
+ *
+ * @param string $slug Slug halaman WordPress.
+ * @return string
+ */
+function fc_get_page_url_by_slug( $slug ) {
+	$page = get_page_by_path( $slug );
+	if ( $page ) {
+		return get_permalink( $page->ID );
+	}
+
+	return home_url( '/' . trim( $slug, '/' ) . '/' );
+}
+
+/**
  * Mengembalikan URL halaman pendaftaran multi-step.
  *
  * @param int $pelatihan_id Opsional ID pelatihan untuk auto-prefill.
  * @return string
  */
 function fc_get_pendaftaran_url( $pelatihan_id = 0 ) {
-	$page = get_page_by_path( 'pendaftaran' );
-	$base = $page ? get_permalink( $page->ID ) : home_url( '/pendaftaran/' );
+	$base = fc_get_page_url_by_slug( 'pendaftaran' );
 
 	if ( $pelatihan_id > 0 ) {
 		return add_query_arg( 'pelatihan_id', (int) $pelatihan_id, $base );

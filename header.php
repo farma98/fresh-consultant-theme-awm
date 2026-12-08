@@ -11,8 +11,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $is_transparent = fc_is_transparent_header();
 $header_class   = $is_transparent ? 'fc-site-header is-transparent' : 'fc-site-header is-solid';
-$catalog_url    = fc_get_catalog_url();
-$daftar_url     = fc_get_pendaftaran_url();
+$catalog_url     = fc_get_catalog_url();
+$daftar_url      = fc_get_pendaftaran_url();
+$artikel_url     = fc_get_page_url_by_slug( 'artikel' );
+$aktivitas_url   = fc_get_page_url_by_slug( 'aktivitas' );
 $sertifikasi_url = get_term_link( 'sertifikasi', 'jenis_sertifikasi' );
 $non_sert_url   = get_term_link( 'non-sertifikasi', 'jenis_sertifikasi' );
 ?><!DOCTYPE html>
@@ -76,8 +78,8 @@ $non_sert_url   = get_term_link( 'non-sertifikasi', 'jenis_sertifikasi' );
 							<li><a href="<?php echo esc_url( $daftar_url ); ?>"><?php esc_html_e( 'Pendaftaran Pelatihan', 'fresh-consultant' ); ?></a></li>
 						</ul>
 					</li>
-					<li><a href="<?php echo esc_url( home_url( '/#section-sertifikasi' ) ); ?>"><?php esc_html_e( 'Artikel', 'fresh-consultant' ); ?></a></li>
-					<li><a href="<?php echo esc_url( home_url( '/#section-non-sertifikasi' ) ); ?>"><?php esc_html_e( 'Aktivitas', 'fresh-consultant' ); ?></a></li>
+					<li><a href="<?php echo esc_url( $artikel_url ); ?>" class="<?php echo is_page( 'artikel' ) ? 'is-active' : ''; ?>"><?php esc_html_e( 'Artikel', 'fresh-consultant' ); ?></a></li>
+					<li><a href="<?php echo esc_url( $aktivitas_url ); ?>" class="<?php echo is_page( 'aktivitas' ) ? 'is-active' : ''; ?>"><?php esc_html_e( 'Aktivitas', 'fresh-consultant' ); ?></a></li>
 					<li><a href="#fc-kontak"><?php esc_html_e( 'Kontak', 'fresh-consultant' ); ?></a></li>
 				</ul>
 				<?php
@@ -151,8 +153,8 @@ $non_sert_url   = get_term_link( 'non-sertifikasi', 'jenis_sertifikasi' );
 					<li><a href="<?php echo esc_url( $daftar_url ); ?>"><?php esc_html_e( 'Pendaftaran Pelatihan', 'fresh-consultant' ); ?></a></li>
 				</ul>
 			</li>
-			<li><a href="<?php echo esc_url( home_url( '/#section-sertifikasi' ) ); ?>"><?php esc_html_e( 'Artikel', 'fresh-consultant' ); ?></a></li>
-			<li><a href="<?php echo esc_url( home_url( '/#section-non-sertifikasi' ) ); ?>"><?php esc_html_e( 'Aktivitas', 'fresh-consultant' ); ?></a></li>
+			<li><a href="<?php echo esc_url( $artikel_url ); ?>"><?php esc_html_e( 'Artikel', 'fresh-consultant' ); ?></a></li>
+			<li><a href="<?php echo esc_url( $aktivitas_url ); ?>"><?php esc_html_e( 'Aktivitas', 'fresh-consultant' ); ?></a></li>
 			<li><a href="#fc-kontak"><?php esc_html_e( 'Kontak', 'fresh-consultant' ); ?></a></li>
 		</ul>
 

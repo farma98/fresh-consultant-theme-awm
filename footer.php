@@ -9,7 +9,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$daftar_url = fc_get_pendaftaran_url();
+$daftar_url    = fc_get_pendaftaran_url();
+$artikel_url   = fc_get_page_url_by_slug( 'artikel' );
+$aktivitas_url = fc_get_page_url_by_slug( 'aktivitas' );
 ?>
 </main><!-- #fc-main-content -->
 
@@ -85,8 +87,8 @@ $daftar_url = fc_get_pendaftaran_url();
 						<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Beranda', 'fresh-consultant' ); ?></a></li>
 						<li><a href="<?php echo esc_url( home_url( '/#tentang-kami' ) ); ?>"><?php esc_html_e( 'Tentang Kami', 'fresh-consultant' ); ?></a></li>
 						<li><a href="<?php echo esc_url( $daftar_url ); ?>"><?php esc_html_e( 'Kontak', 'fresh-consultant' ); ?></a></li>
-						<li><a href="<?php echo esc_url( home_url( '/#section-sertifikasi' ) ); ?>"><?php esc_html_e( 'Artikel', 'fresh-consultant' ); ?></a></li>
-						<li><a href="<?php echo esc_url( home_url( '/#section-non-sertifikasi' ) ); ?>"><?php esc_html_e( 'Aktivitas', 'fresh-consultant' ); ?></a></li>
+						<li><a href="<?php echo esc_url( $artikel_url ); ?>"><?php esc_html_e( 'Artikel', 'fresh-consultant' ); ?></a></li>
+						<li><a href="<?php echo esc_url( $aktivitas_url ); ?>"><?php esc_html_e( 'Aktivitas', 'fresh-consultant' ); ?></a></li>
 					</ul>
 					<?php
 				}

@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FC_SEED_VERSION', '1.0.0' );
+define( 'FC_SEED_VERSION', '1.0.1' );
 
 /**
  * Mengembalikan daftar program pelatihan default untuk seeding awal.
@@ -553,20 +553,89 @@ function fc_run_initial_seeder( $force = false ) {
 		update_post_meta( $post_id, '_fc_jadwal_list', $item['jadwal'] );
 	}
 
-	// Buat halaman Pendaftaran Pelatihan (/pendaftaran/) secara otomatis jika belum ada.
-	$pendaftaran_page = get_page_by_path( 'pendaftaran' );
-	if ( ! $pendaftaran_page ) {
-		$page_id = wp_insert_post(
-			array(
-				'post_type'    => 'page',
-				'post_title'   => 'Pendaftaran Pelatihan',
-				'post_name'    => 'pendaftaran',
-				'post_status'  => 'publish',
-				'post_content' => '',
-			)
-		);
-		if ( ! is_wp_error( $page_id ) && $page_id ) {
-			update_post_meta( $page_id, '_wp_page_template', 'page-pendaftaran.php' );
+	$pendaftaran_url = fc_get_pendaftaran_url();
+	$catalog_url     = fc_get_catalog_url();
+
+	$seed_pages = array(
+		array(
+			'slug'     => 'pendaftaran',
+			'title'    => 'Pendaftaran Pelatihan',
+			'content'  => '',
+			'template' => 'page-pendaftaran.php',
+		),
+		array(
+			'slug'     => 'artikel',
+			'title'    => 'Artikel & Wawasan K3',
+			'content'  => '
+				<p>Kumpulan ringkasan regulasi, panduan keselamatan kerja, dan informasi sertifikasi kompetensi dari tim instruktur <strong>Fresh Consultant (PT Fresh Galang Mandiri)</strong>.</p>
+				<div class="fc-info-grid">
+					<article class="fc-info-card">
+						<span class="fc-info-tag">Regulasi K3</span>
+						<h2>Memahami Sertifikasi TKBT Tingkat 2 Sesuai Ketentuan KEMNAKER RI</h2>
+						<p>Pekerjaan pada ketinggian termasuk aktivitas berisiko tinggi di sektor konstruksi maupun industri. Tenaga Kerja Bangunan Tinggi (TKBT) Tingkat 2 wajib memahami sistem penahan jatuh kolektif, prosedur moving horizontal/vertikal, serta teknik penyelamatan darurat.</p>
+					</article>
+					<article class="fc-info-card">
+						<span class="fc-info-tag">Manajemen Mutu</span>
+						<h2>Peran Auditor Internal SMK3 PP No. 50 Tahun 2012 di Perusahaan</h2>
+						<p>Audit internal SMK3 membantu perusahaan mengevaluasi kesesuaian penerapan standar keselamatan dan kesehatan kerja secara berkala sebelum menghadapi audit eksternal maupun sertifikasi ISO 45001:2018.</p>
+					</article>
+					<article class="fc-info-card">
+						<span class="fc-info-tag">Kesehatan Kerja</span>
+						<h2>Standar Kesiapsiagaan Petugas P3K di Tempat Kerja</h2>
+						<p>Penanganan pertama yang tepat saat insiden kerja sangat menentukan keselamatan pekerja sebelum mendapatkan penanganan medis lanjutan. Setiap perusahaan wajib memiliki petugas P3K berlisensi sesuai rasio jumlah tenaga kerja.</p>
+					</article>
+				</div>
+				<div class="fc-info-cta">
+					<a class="fc-btn fc-btn-primary" href="' . esc_url( $catalog_url ) . '">Lihat Semua Program Pelatihan</a>
+				</div>
+			',
+			'template' => '',
+		),
+		array(
+			'slug'     => 'aktivitas',
+			'title'    => 'Aktivitas & Layanan Pelatihan',
+			'content'  => '
+				<p><strong>PT Fresh Galang Mandiri (Fresh Consultant)</strong> menyelenggarakan pembinaan dan sertifikasi K3 secara terjadwal maupun <em>in-house training</em> untuk perusahaan di seluruh Indonesia.</p>
+				<div class="fc-info-grid">
+					<article class="fc-info-card">
+						<span class="fc-info-tag">Offline &amp; Praktik Lapangan</span>
+						<h2>Pembinaan &amp; Simulasi Praktik K3</h2>
+						<p>Sesi praktik langsung menggunakan peralatan keselamatan standar industri untuk program TKBT, Confined Space, K3 Listrik, Operator Forklift, hingga penanggulangan kebakaran kelas D.</p>
+					</article>
+					<article class="fc-info-card">
+						<span class="fc-info-tag">Online &amp; Hybrid</span>
+						<h2>Kelas Interaktif &amp; Uji Kompetensi</h2>
+						<p>Pembelajaran interaktif berbasis Zoom &amp; LMS dengan bimbingan praktisi berpengalaman, studi kasus lapangan, serta pendampingan evaluasi hingga penerbitan sertifikat resmi KEMNAKER RI / BNSP.</p>
+					</article>
+					<article class="fc-info-card">
+						<span class="fc-info-tag">Korporasi</span>
+						<h2>In-House Training &amp; Konsultasi SMK3 / ISO</h2>
+						<p>Program pelatihan khusus yang disesuaikan dengan kebutuhan risiko kerja perusahaan Anda, termasuk pendampingan implementasi SMK3, ISO 9001:2015, dan ISO 45001:2018.</p>
+					</article>
+				</div>
+				<div class="fc-info-cta">
+					<a class="fc-btn fc-btn-primary" href="' . esc_url( $pendaftaran_url ) . '">Ajukan Pelatihan / In-House</a>
+				</div>
+			',
+			'template' => '',
+		),
+	);
+
+	foreach ( $seed_pages as $seed_page ) {
+		$existing_page = get_page_by_path( $seed_page['slug'] );
+		if ( ! $existing_page ) {
+			$page_id = wp_insert_post(
+				array(
+					'post_type'    => 'page',
+					'post_title'   => $seed_page['title'],
+					'post_name'    => $seed_page['slug'],
+					'post_status'  => 'publish',
+					'post_content' => $seed_page['content'],
+				)
+			);
+			if ( ! is_wp_error( $page_id ) && $page_id && '' !== $seed_page['template'] ) {
+				update_post_meta( $page_id, '_wp_page_template', $seed_page['template'] );
+			}
 		}
 	}
 
