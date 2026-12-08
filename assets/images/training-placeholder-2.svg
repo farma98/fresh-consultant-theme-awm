@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" fill="none">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="480" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#dbeafe"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="320" rx="16" fill="url(#bg2)"/>
+  <circle cx="110" cy="80" r="85" fill="#16488b" fill-opacity="0.08"/>
+  <circle cx="380" cy="250" r="95" fill="#0ea5e9" fill-opacity="0.09"/>
+  <!-- Industrial Building & Safety Tower -->
+  <rect x="64" y="130" width="132" height="146" rx="8" fill="#1e3a5f"/>
+  <rect x="82" y="150" width="24" height="24" rx="4" fill="#60a5fa" fill-opacity="0.6"/>
+  <rect x="118" y="150" width="24" height="24" rx="4" fill="#60a5fa" fill-opacity="0.6"/>
+  <rect x="154" y="150" width="24" height="24" rx="4" fill="#60a5fa" fill-opacity="0.6"/>
+  <rect x="82" y="188" width="24" height="24" rx="4" fill="#93c5fd" fill-opacity="0.45"/>
+  <rect x="118" y="188" width="24" height="24" rx="4" fill="#93c5fd" fill-opacity="0.45"/>
+  <rect x="154" y="188" width="24" height="24" rx="4" fill="#93c5fd" fill-opacity="0.45"/>
+  <!-- K3 Shield & Certificate -->
+  <g transform="translate(230, 74)">
+    <rect width="176" height="184" rx="16" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+    <path d="M88 32 L134 50 V94 C134 126, 114 146, 88 156 C62 146, 42 126, 42 94 V50 Z" fill="#16488b"/>
+    <path d="M72 94 L84 106 L108 80" stroke="#4ade80" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="40" y="164" width="96" height="8" rx="4" fill="#cbd5e1"/>
+  </g>
+</svg>

@@ -28,6 +28,10 @@ if ( ! defined( 'FC_THEME_URI' ) ) {
 $fc_includes = array(
 	'/inc/setup.php',
 	'/inc/enqueue.php',
+	'/inc/cpt-pelatihan.php',
+	'/inc/meta-pelatihan.php',
+	'/inc/cpt-pendaftaran.php',
+	'/inc/seeder.php',
 );
 
 foreach ( $fc_includes as $fc_file ) {

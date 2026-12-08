@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" fill="none">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="480" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e0edff"/>
+      <stop offset="100%" stop-color="#f8fbff"/>
+    </linearGradient>
+    <linearGradient id="vest1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="320" rx="16" fill="url(#bg1)"/>
+  <circle cx="385" cy="70" r="95" fill="#1d56a5" fill-opacity="0.08"/>
+  <circle cx="95" cy="270" r="80" fill="#2563eb" fill-opacity="0.07"/>
+  <!-- Safety Helmet & Engineer Silhouette 1 -->
+  <g transform="translate(88, 66)">
+    <ellipse cx="92" cy="186" rx="74" ry="52" fill="#1e3a5f"/>
+    <path d="M46 142 C46 112, 138 112, 138 142 L152 222 L32 222 Z" fill="url(#vest1)"/>
+    <rect x="52" y="156" width="80" height="10" rx="5" fill="#fde047"/>
+    <rect x="52" y="182" width="80" height="10" rx="5" fill="#fde047"/>
+    <circle cx="92" cy="86" r="36" fill="#fed7aa"/>
+    <path d="M52 78 C52 44, 132 44, 132 78 Z" fill="#facc15"/>
+    <rect x="44" y="74" width="96" height="10" rx="5" fill="#eab308"/>
+    <rect x="78" y="42" width="28" height="12" rx="4" fill="#fde047"/>
+  </g>
+  <!-- Safety Helmet & Engineer Silhouette 2 -->
+  <g transform="translate(226, 74)">
+    <ellipse cx="86" cy="182" rx="68" ry="48" fill="#0f2744"/>
+    <path d="M44 138 C44 110, 128 110, 128 138 L140 214 L32 214 Z" fill="#1d56a5"/>
+    <rect x="50" y="152" width="72" height="8" rx="4" fill="#93c5fd"/>
+    <circle cx="86" cy="84" r="33" fill="#ffedd5"/>
+    <path d="M48 76 C48 44, 124 44, 124 76 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="42" y="72" width="88" height="9" rx="4.5" fill="#e2e8f0"/>
+  </g>
+  <!-- Clipboard badge -->
+  <g transform="translate(332, 178)">
+    <rect width="74" height="88" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="20" y="-6" width="34" height="14" rx="4" fill="#16488b"/>
+    <rect x="14" y="24" width="46" height="6" rx="3" fill="#94a3b8"/>
+    <rect x="14" y="38" width="38" height="6" rx="3" fill="#cbd5e1"/>
+    <rect x="14" y="52" width="42" height="6" rx="3" fill="#cbd5e1"/>
+    <circle cx="52" cy="68" r="10" fill="#16a34a"/>
+    <path d="M47 68 L51 72 L58 64" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
