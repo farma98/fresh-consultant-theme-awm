@@ -24,7 +24,7 @@ Theme ini dibangun **self-contained** tanpa ketergantungan plugin berbayar (sepe
 4. **Custom Post Types, Taxonomies & Auto-Seeder**
    - CPT `pelatihan` + 4 taxonomy (`kategori_pelatihan`, `metode_pelatihan`, `jenis_sertifikasi`, `lokasi_pelatihan`) + Native Meta Box untuk kurikulum, persyaratan, fasilitas, metode, dan jadwal.
    - CPT privat `pendaftaran` untuk menampung *leads* pendaftaran beserta kolom status tindak lanjut di WP Admin.
-   - Auto-seeder idempotent (`inc/seeder.php`) yang otomatis mengisi 30 program pelatihan (15 Sertifikasi & 15 Non Sertifikasi) dan membuat halaman `/pendaftaran/` saat aktivasi theme.
+   - Auto-seeder idempotent (`inc/seeder.php`) yang otomatis mengisi 30 program pelatihan (15 Sertifikasi & 15 Non Sertifikasi) dan membuat halaman `/pendaftaran/`, `/artikel/`, serta `/aktivitas/` saat aktivasi theme.
 
 ---
 
@@ -42,7 +42,7 @@ Theme ini dibangun **self-contained** tanpa ketergantungan plugin berbayar (sepe
      ```
 3. **Aktifkan Theme**
    - Buka **WP Admin → Appearance → Themes**, lalu klik **Activate** pada **Fresh Consultant**.
-   - Saat diaktifkan, auto-seeder otomatis membuat taxonomy terms, 30 data program pelatihan, dan halaman `Pendaftaran Pelatihan` (`/pendaftaran/`) sekaligus melakukan flush rewrite rules.
+   - Saat diaktifkan, auto-seeder otomatis membuat taxonomy terms, 30 data program pelatihan, serta halaman `Pendaftaran Pelatihan` (`/pendaftaran/`), `Artikel & Wawasan K3` (`/artikel/`), dan `Aktivitas & Layanan Pelatihan` (`/aktivitas/`) sekaligus melakukan flush rewrite rules.
 4. **Pengaturan Permalink (Disarankan)**
    - Buka **WP Admin → Settings → Permalinks** dan pilih **Post name** (`/%postname%/`), lalu klik **Save Changes** agar URL `/pelatihan/...` dan `/pendaftaran/` berjalan optimal.
 
@@ -62,7 +62,7 @@ fresh-consultant-awm/
 │   ├── cpt-pendaftaran.php       # Registrasi CPT privat pendaftaran & kolom admin
 │   ├── enqueue.php               # Enqueue CSS/JS, Google Fonts & wp_localize_script
 │   ├── meta-pelatihan.php        # Native meta box detail & kurikulum pelatihan
-│   ├── seeder.php                # Auto-seeder idempotent 30 program & halaman pendaftaran
+│   ├── seeder.php                # Auto-seeder idempotent 30 program & halaman bawaan
 │   ├── setup.php                 # Theme supports, image sizes, menu & body classes
 │   └── template-helpers.php      # Helper logo SVG & URL routing
 ├── template-parts/
@@ -78,6 +78,7 @@ fresh-consultant-awm/
 ├── page-pendaftaran.php
 ├── page.php
 ├── README.md
+├── screenshot.png                # Thumbnail preview theme di WP Appearance → Themes
 ├── search.php
 ├── single-pelatihan.php
 ├── style.css
@@ -103,5 +104,7 @@ Sesuai ketentuan tes, berikut rincian bagian yang dibantu AI serta bagian yang d
   - Memisahkan parameter pagination (`paged_sert` dan `paged_non`) serta request AJAX per section agar perpindahan halaman di grid **Sertifikasi** tidak mereset atau menggeser grid **Non Sertifikasi**, dan memastikan state URL tetap sinkron dengan `URLSearchParams`.
 - **Arsitektur Template & Keamanan:**
   - Menambahkan `taxonomy.php` secara eksplisit agar arsip custom taxonomy WordPress tidak jatuh ke `index.php`, serta memusatkan endpoint `fc_ajax_submit_pendaftaran` untuk Quick Form dan Multi-Step Form dengan validasi `wp_nonce`, sanitasi input, dan validasi dual sisi (client-side real-time + server-side).
-- **Pemeriksaan Kode:**
-  - Melakukan pemeriksaan sintaks PHP (`php -l`) pada seluruh berkas PHP tema serta peninjauan responsivitas dan integrasi antar-template WordPress.
+- **Kelengkapan Navigasi, Halaman Standar & Preview Theme:**
+  - Menambahkan target anchor navbar & footer (`#tentang-kami`, `#fc-kontak`) lengkap dengan `scroll-margin-top`, auto-seed halaman `/artikel/` dan `/aktivitas/` berbasis `page.php` agar seluruh menu navbar memiliki tujuan yang relevan, serta membuat `screenshot.png` (1200×900 px) untuk thumbnail preview di **Appearance → Themes**.
+- **Pemeriksaan Kode & Uji Aktivasi:**
+  - Melakukan pemeriksaan sintaks PHP (`php -l`) pada seluruh 22 berkas PHP tema serta uji aktivasi, filter AJAX, form pendaftaran, dan responsivitas pada WordPress lokal.
