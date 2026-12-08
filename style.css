@@ -1,0 +1,17 @@
+/*
+Theme Name: Fresh Consultant
+Theme URI: https://github.com/MahfudPrasetyo/fresh-consultant-wp-theme
+Author: Mahfud Prasetyo
+Author URI: https://github.com/MahfudPrasetyo
+Description: Custom WordPress theme untuk katalog program pelatihan, detail kurikulum, dan pendaftaran peserta PT Fresh Galang Mandiri (Fresh Consultant).
+Version: 1.0.0
+Requires at least: 6.4
+Tested up to: 7.1
+Requires PHP: 8.1
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: fresh-consultant
+Tags: custom-menu, custom-logo, featured-images, responsive-layout, training-catalog
+*/
+
+/* Stylesheet utama dimuat dari assets/css/main.css melalui inc/enqueue.php */

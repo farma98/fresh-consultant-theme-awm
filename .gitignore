@@ -1,0 +1,24 @@
+# Referensi lokal & dokumentasi internal (tidak diikutkan ke repo penilaian)
+docs/
+refweb/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Dependencies & Build artifacts (jika ada nanti)
+node_modules/
+vendor/
+
+# Logs, Backup & Temporary files
+*.log
+*.bak
+*.tmp
+*.zip
+.env
+.env.*
