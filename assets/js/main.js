@@ -372,11 +372,205 @@
 		});
 	}
 
+	/**
+	 * Helper validasi field tunggal secara real-time.
+	 *
+	 * @param {HTMLInputElement|HTMLSelectElement|HTMLTextAreaElement} input
+	 * @returns {string} Pesan error (kosong jika valid).
+	 */
+	window.fcValidateInput = function (input) {
+		var name = input.getAttribute('name') || '';
+		var value = (input.value || '').trim();
+		var isRequired = input.hasAttribute('required');
+
+		if (isRequired && value === '') {
+			return 'Bidang ini wajib diisi.';
+		}
+
+		if (value !== '' && input.type === 'email') {
+			var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+			if (!emailRegex.test(value)) {
+				return 'Masukkan format email yang valid.';
+			}
+		}
+
+		if (value !== '' && (name === 'hp' || input.type === 'tel')) {
+			var digits = value.replace(/\D/g, '');
+			if (digits.length < 9) {
+				return 'Nomor HP / WhatsApp minimal 9 digit angka.';
+			}
+		}
+
+		return '';
+	};
+
+	window.fcSetFieldError = function (form, fieldName, message) {
+		var input = form.querySelector('[name="' + fieldName + '"]');
+		var errorEl = form.querySelector('[data-error-for="' + fieldName + '"]');
+		var group = input ? input.closest('.fc-form-group') : null;
+
+		if (group) {
+			if (message) {
+				group.classList.add('has-error');
+			} else {
+				group.classList.remove('has-error');
+			}
+		}
+		if (errorEl) {
+			errorEl.textContent = message || '';
+		}
+	};
+
+	function initDetailPageInteractions() {
+		// Accordion Modul yang Dipelajari
+		var triggers = document.querySelectorAll('.fc-accordion-trigger');
+		triggers.forEach(function (btn) {
+			btn.addEventListener('click', function () {
+				var item = btn.closest('.fc-accordion-item');
+				if (!item) return;
+				var isOpen = item.classList.toggle('is-open');
+				btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+			});
+		});
+
+		// Sticky anchor tabs scroll-spy
+		var tabLinks = document.querySelectorAll('.fc-detail-tabs .fc-tab-link');
+		if (tabLinks.length > 0) {
+			var sections = [];
+			tabLinks.forEach(function (link) {
+				var targetId = link.getAttribute('href');
+				if (targetId && targetId.charAt(0) === '#') {
+					var sec = document.querySelector(targetId);
+					if (sec) sections.push({ link: link, sec: sec });
+				}
+			});
+
+			tabLinks.forEach(function (link) {
+				link.addEventListener('click', function () {
+					tabLinks.forEach(function (l) { l.classList.remove('is-active'); });
+					link.classList.add('is-active');
+				});
+			});
+
+			window.addEventListener('scroll', function () {
+				var offset = window.scrollY + 180;
+				var current = sections[0];
+				sections.forEach(function (item) {
+					if (item.sec.offsetTop <= offset) {
+						current = item;
+					}
+				});
+				if (current) {
+					tabLinks.forEach(function (l) { l.classList.remove('is-active'); });
+					current.link.classList.add('is-active');
+				}
+			}, { passive: true });
+		}
+
+		// Quick Registration Form real-time validation & AJAX submit
+		var quickForm = document.getElementById('fc-quick-reg-form');
+		if (quickForm && typeof fcThemeConfig !== 'undefined') {
+			var inputs = quickForm.querySelectorAll('input, textarea, select');
+			inputs.forEach(function (el) {
+				el.addEventListener('blur', function () {
+					var msg = window.fcValidateInput(el);
+					window.fcSetFieldError(quickForm, el.getAttribute('name'), msg);
+				});
+				el.addEventListener('input', function () {
+					var group = el.closest('.fc-form-group');
+					if (group && group.classList.contains('has-error')) {
+						var msg = window.fcValidateInput(el);
+						window.fcSetFieldError(quickForm, el.getAttribute('name'), msg);
+					}
+				});
+			});
+
+			quickForm.addEventListener('submit', function (e) {
+				e.preventDefault();
+				var hasError = false;
+				var alertBox = document.getElementById('fc-quick-form-alert');
+				var submitBtn = document.getElementById('fc-quick-submit-btn');
+
+				inputs.forEach(function (el) {
+					if (el.type === 'hidden') return;
+					var msg = window.fcValidateInput(el);
+					window.fcSetFieldError(quickForm, el.getAttribute('name'), msg);
+					if (msg) hasError = true;
+				});
+
+				if (hasError) {
+					window.fcToast('Mohon lengkapi seluruh bidang yang wajib diisi.', 'error');
+					return;
+				}
+
+				if (submitBtn) {
+					submitBtn.disabled = true;
+					submitBtn.querySelector('.fc-btn-label').textContent = 'Mengirim...';
+				}
+				if (alertBox) {
+					alertBox.hidden = true;
+				}
+
+				var body = new FormData(quickForm);
+				body.append('action', 'fc_submit_pendaftaran');
+				body.append('nonce', fcThemeConfig.nonce || '');
+
+				fetch(fcThemeConfig.ajaxUrl, {
+					method: 'POST',
+					credentials: 'same-origin',
+					body: body
+				})
+					.then(function (res) { return res.json(); })
+					.then(function (json) {
+						if (!json || !json.success) {
+							if (json && json.data && json.data.errors) {
+								Object.keys(json.data.errors).forEach(function (field) {
+									window.fcSetFieldError(quickForm, field, json.data.errors[field]);
+								});
+							}
+							var errMsg = (json && json.data && json.data.message) ? json.data.message : 'Gagal mengirim pendaftaran.';
+							if (alertBox) {
+								alertBox.className = 'fc-form-alert is-error';
+								alertBox.textContent = errMsg;
+								alertBox.hidden = false;
+							}
+							window.fcToast(errMsg, 'error');
+							return;
+						}
+
+						var okMsg = json.data.message || 'Pendaftaran berhasil dikirim!';
+						if (alertBox) {
+							alertBox.className = 'fc-form-alert is-success';
+							alertBox.textContent = okMsg;
+							alertBox.hidden = false;
+						}
+						window.fcToast(okMsg, 'success');
+
+						var savedTitle = quickForm.querySelector('[name="judul_pelatihan"]') ? quickForm.querySelector('[name="judul_pelatihan"]').value : '';
+						quickForm.reset();
+						if (quickForm.querySelector('[name="judul_pelatihan"]')) {
+							quickForm.querySelector('[name="judul_pelatihan"]').value = savedTitle;
+						}
+					})
+					.catch(function () {
+						window.fcToast('Terjadi kesalahan jaringan. Silakan coba lagi.', 'error');
+					})
+					.finally(function () {
+						if (submitBtn) {
+							submitBtn.disabled = false;
+							submitBtn.querySelector('.fc-btn-label').textContent = 'Daftar Pelatihan Sekarang';
+						}
+					});
+			});
+		}
+	}
+
 	document.addEventListener('DOMContentLoaded', function () {
 		document.documentElement.classList.add('fc-js-ready');
 		initHeaderScroll();
 		initMobileDrawer();
 		initSearchModal();
 		initCatalogFilterAndPagination();
+		initDetailPageInteractions();
 	});
 })();

@@ -220,3 +220,102 @@ function fc_ajax_filter_pelatihan() {
 }
 add_action( 'wp_ajax_fc_filter_pelatihan', 'fc_ajax_filter_pelatihan' );
 add_action( 'wp_ajax_nopriv_fc_filter_pelatihan', 'fc_ajax_filter_pelatihan' );
+
+
+/**
+ * AJAX Handler: Menyimpan pendaftaran dari Quick Form (Design 1.2) maupun Multi-Step Form (Design 1.3)
+ * ke CPT privat `pendaftaran`.
+ */
+function fc_ajax_submit_pendaftaran() {
+	check_ajax_referer( 'fc_ajax_nonce', 'nonce' );
+
+	$source          = isset( $_POST['source'] ) ? sanitize_text_field( wp_unslash( $_POST['source'] ) ) : 'Quick Form';
+	$nama            = isset( $_POST['nama'] ) ? sanitize_text_field( wp_unslash( $_POST['nama'] ) ) : '';
+	$perusahaan      = isset( $_POST['perusahaan'] ) ? sanitize_text_field( wp_unslash( $_POST['perusahaan'] ) ) : '';
+	$email           = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
+	$hp              = isset( $_POST['hp'] ) ? sanitize_text_field( wp_unslash( $_POST['hp'] ) ) : '';
+	$judul_pelatihan = isset( $_POST['judul_pelatihan'] ) ? sanitize_text_field( wp_unslash( $_POST['judul_pelatihan'] ) ) : '';
+	$pelatihan_id    = isset( $_POST['pelatihan_id'] ) ? absint( $_POST['pelatihan_id'] ) : 0;
+	$jumlah_peserta  = isset( $_POST['jumlah_peserta'] ) ? sanitize_text_field( wp_unslash( $_POST['jumlah_peserta'] ) ) : '';
+	$jabatan         = isset( $_POST['jabatan'] ) ? sanitize_text_field( wp_unslash( $_POST['jabatan'] ) ) : '';
+	$metode          = isset( $_POST['metode'] ) ? sanitize_text_field( wp_unslash( $_POST['metode'] ) ) : '';
+	$lokasi          = isset( $_POST['lokasi'] ) ? sanitize_text_field( wp_unslash( $_POST['lokasi'] ) ) : '';
+	$rencana_tanggal = isset( $_POST['rencana_tanggal'] ) ? sanitize_text_field( wp_unslash( $_POST['rencana_tanggal'] ) ) : '';
+	$pesan           = isset( $_POST['pesan'] ) ? sanitize_textarea_field( wp_unslash( $_POST['pesan'] ) ) : '';
+
+	$errors = array();
+
+	if ( '' === $nama ) {
+		$errors['nama'] = __( 'Nama lengkap wajib diisi.', 'fresh-consultant' );
+	}
+	if ( '' === $perusahaan ) {
+		$errors['perusahaan'] = __( 'Nama perusahaan wajib diisi.', 'fresh-consultant' );
+	}
+	if ( '' === $email || ! is_email( $email ) ) {
+		$errors['email'] = __( 'Masukkan alamat email yang valid.', 'fresh-consultant' );
+	}
+	$hp_digits = preg_replace( '/\D+/', '', $hp );
+	if ( '' === $hp || strlen( (string) $hp_digits ) < 9 ) {
+		$errors['hp'] = __( 'Nomor HP / WhatsApp minimal 9 digit angka.', 'fresh-consultant' );
+	}
+	if ( '' === $judul_pelatihan ) {
+		$errors['judul_pelatihan'] = __( 'Judul pelatihan wajib diisi.', 'fresh-consultant' );
+	}
+	if ( 'Quick Form' === $source && '' === $pesan ) {
+		$errors['pesan'] = __( 'Pesan wajib diisi.', 'fresh-consultant' );
+	}
+
+	if ( ! empty( $errors ) ) {
+		wp_send_json_error(
+			array(
+				'message' => __( 'Mohon periksa kembali data yang Anda masukkan.', 'fresh-consultant' ),
+				'errors'  => $errors,
+			),
+			422
+		);
+	}
+
+	$post_title = sprintf( '%s — %s', $nama, $perusahaan );
+
+	$reg_id = wp_insert_post(
+		array(
+			'post_type'   => 'pendaftaran',
+			'post_title'  => $post_title,
+			'post_status' => 'publish',
+		),
+		true
+	);
+
+	if ( is_wp_error( $reg_id ) || ! $reg_id ) {
+		wp_send_json_error(
+			array(
+				'message' => __( 'Terjadi kesalahan saat menyimpan pendaftaran. Silakan coba kembali.', 'fresh-consultant' ),
+			),
+			500
+		);
+	}
+
+	update_post_meta( $reg_id, '_fc_reg_source', $source );
+	update_post_meta( $reg_id, '_fc_reg_status', 'baru' );
+	update_post_meta( $reg_id, '_fc_reg_nama', $nama );
+	update_post_meta( $reg_id, '_fc_reg_perusahaan', $perusahaan );
+	update_post_meta( $reg_id, '_fc_reg_email', $email );
+	update_post_meta( $reg_id, '_fc_reg_hp', $hp );
+	update_post_meta( $reg_id, '_fc_reg_judul_pelatihan', $judul_pelatihan );
+	update_post_meta( $reg_id, '_fc_reg_pelatihan_id', $pelatihan_id );
+	update_post_meta( $reg_id, '_fc_reg_jumlah_peserta', $jumlah_peserta );
+	update_post_meta( $reg_id, '_fc_reg_jabatan', $jabatan );
+	update_post_meta( $reg_id, '_fc_reg_metode', $metode );
+	update_post_meta( $reg_id, '_fc_reg_lokasi', $lokasi );
+	update_post_meta( $reg_id, '_fc_reg_rencana_tanggal', $rencana_tanggal );
+	update_post_meta( $reg_id, '_fc_reg_pesan', $pesan );
+
+	wp_send_json_success(
+		array(
+			'registration_id' => $reg_id,
+			'message'         => __( 'Pendaftaran berhasil dikirim! Tim Fresh Consultant akan segera menghubungi Anda.', 'fresh-consultant' ),
+		)
+	);
+}
+add_action( 'wp_ajax_fc_submit_pendaftaran', 'fc_ajax_submit_pendaftaran' );
+add_action( 'wp_ajax_nopriv_fc_submit_pendaftaran', 'fc_ajax_submit_pendaftaran' );
