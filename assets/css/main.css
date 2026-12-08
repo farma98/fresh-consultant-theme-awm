@@ -1910,3 +1910,46 @@ textarea {
 		align-items: stretch;
 	}
 }
+
+
+/* =========================================================
+   POLISH: ACCESSIBILITY, ANIMATIONS & STANDARD PAGE
+   ========================================================= */
+[hidden] {
+	display: none !important;
+}
+
+.fc-prose-container {
+	max-width: 860px;
+}
+
+.fc-js-ready .fc-card {
+	opacity: 0;
+	transform: translateY(14px);
+	transition: opacity 0.4s ease, transform 0.4s ease, box-shadow var(--fc-transition), border-color var(--fc-transition);
+}
+
+.fc-js-ready .fc-card.is-visible {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+.fc-js-ready .fc-card.is-visible:hover {
+	transform: translateY(-3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	.fc-js-ready .fc-card,
+	.fc-step-pane,
+	.fc-toast,
+	.fc-mobile-drawer {
+		transition: none !important;
+		animation: none !important;
+		opacity: 1 !important;
+		transform: none !important;
+	}
+}

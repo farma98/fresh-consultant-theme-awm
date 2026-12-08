@@ -295,6 +295,9 @@
 							countNon.textContent = data.non_sertifikasi.found + ' program';
 						}
 					}
+					if (typeof window.fcObserveCards === 'function') {
+						window.fcObserveCards();
+					}
 				})
 				.catch(function () {
 					window.fcToast('Terjadi kendala saat memuat katalog pelatihan.', 'error');
@@ -753,6 +756,37 @@
 		}
 	}
 
+	window.fcObserveCards = function () {
+		var cards = document.querySelectorAll('.fc-card:not(.is-visible)');
+		if (!cards.length) {
+			return;
+		}
+
+		if (!('IntersectionObserver' in window)) {
+			cards.forEach(function (card) {
+				card.classList.add('is-visible');
+			});
+			return;
+		}
+
+		var observer = new IntersectionObserver(
+			function (entries, obs) {
+				entries.forEach(function (entry) {
+					if (entry.isIntersecting) {
+						entry.target.classList.add('is-visible');
+						obs.unobserve(entry.target);
+					}
+				});
+			},
+			{ threshold: 0.08 }
+		);
+
+		cards.forEach(function (card, idx) {
+			card.style.transitionDelay = Math.min(idx % 6, 5) * 45 + 'ms';
+			observer.observe(card);
+		});
+	};
+
 	document.addEventListener('DOMContentLoaded', function () {
 		document.documentElement.classList.add('fc-js-ready');
 		initHeaderScroll();
@@ -761,5 +795,6 @@
 		initCatalogFilterAndPagination();
 		initDetailPageInteractions();
 		initMultiStepForm();
+		window.fcObserveCards();
 	});
 })();
