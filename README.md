@@ -38,7 +38,7 @@ Theme ini dibangun **self-contained** tanpa ketergantungan plugin berbayar (sepe
    - Clone repository ini ke dalam direktori theme WordPress Anda:
      ```bash
      cd wp-content/themes
-     git clone <URL_REPOSITORY_GITHUB> fresh-consultant-awm
+     git clone https://github.com/farma98/fresh-consultant-theme-awm.git fresh-consultant-awm
      ```
 3. **Aktifkan Theme**
    - Buka **WP Admin → Appearance → Themes**, lalu klik **Activate** pada **Fresh Consultant**.
