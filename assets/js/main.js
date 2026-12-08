@@ -373,6 +373,22 @@
 				if (secNon) secNon.scrollIntoView({ behavior: 'smooth', block: 'start' });
 			}
 		});
+
+		// Pastikan link navbar ke #section-sertifikasi / #section-non-sertifikasi membuka section jika sedang tersembunyi oleh filter
+		document.querySelectorAll('a[href*="#section-sertifikasi"], a[href*="#section-non-sertifikasi"]').forEach(function (anchor) {
+			anchor.addEventListener('click', function () {
+				var href = anchor.getAttribute('href') || '';
+				var targetId = href.indexOf('#section-non-sertifikasi') !== -1 ? 'section-non-sertifikasi' : 'section-sertifikasi';
+				var targetEl = document.getElementById(targetId);
+				if (targetEl && targetEl.hidden && sertifikasiSelect) {
+					sertifikasiSelect.value = '';
+					currentPagedSert = 1;
+					currentPagedNon = 1;
+					targetEl.hidden = false;
+					fetchCatalog('all');
+				}
+			});
+		});
 	}
 
 	/**

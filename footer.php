@@ -17,7 +17,7 @@ $daftar_url = fc_get_pendaftaran_url();
 	<div class="fc-container">
 		<div class="fc-footer-grid">
 			<!-- Kolom Kiri: Identitas Perusahaan & Sertifikasi -->
-			<div class="fc-footer-company">
+			<div class="fc-footer-company" id="tentang-kami">
 				<a class="fc-footer-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php esc_attr_e( 'Fresh Consultant', 'fresh-consultant' ); ?>">
 					<?php fc_render_brand_logo( 'light' ); ?>
 				</a>
@@ -94,7 +94,7 @@ $daftar_url = fc_get_pendaftaran_url();
 			</div>
 
 			<!-- Kolom Kanan: Butuh Bantuan -->
-			<div class="fc-footer-contact">
+			<div class="fc-footer-contact" id="fc-kontak">
 				<h4 class="fc-footer-heading"><?php esc_html_e( 'Butuh bantuan?', 'fresh-consultant' ); ?></h4>
 				<ul class="fc-footer-contact-list">
 					<li>

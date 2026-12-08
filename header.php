@@ -78,7 +78,7 @@ $non_sert_url   = get_term_link( 'non-sertifikasi', 'jenis_sertifikasi' );
 					</li>
 					<li><a href="<?php echo esc_url( home_url( '/#section-sertifikasi' ) ); ?>"><?php esc_html_e( 'Artikel', 'fresh-consultant' ); ?></a></li>
 					<li><a href="<?php echo esc_url( home_url( '/#section-non-sertifikasi' ) ); ?>"><?php esc_html_e( 'Aktivitas', 'fresh-consultant' ); ?></a></li>
-					<li><a href="#fc-site-footer"><?php esc_html_e( 'Kontak', 'fresh-consultant' ); ?></a></li>
+					<li><a href="#fc-kontak"><?php esc_html_e( 'Kontak', 'fresh-consultant' ); ?></a></li>
 				</ul>
 				<?php
 			}
@@ -153,7 +153,7 @@ $non_sert_url   = get_term_link( 'non-sertifikasi', 'jenis_sertifikasi' );
 			</li>
 			<li><a href="<?php echo esc_url( home_url( '/#section-sertifikasi' ) ); ?>"><?php esc_html_e( 'Artikel', 'fresh-consultant' ); ?></a></li>
 			<li><a href="<?php echo esc_url( home_url( '/#section-non-sertifikasi' ) ); ?>"><?php esc_html_e( 'Aktivitas', 'fresh-consultant' ); ?></a></li>
-			<li><a href="#fc-site-footer"><?php esc_html_e( 'Kontak', 'fresh-consultant' ); ?></a></li>
+			<li><a href="#fc-kontak"><?php esc_html_e( 'Kontak', 'fresh-consultant' ); ?></a></li>
 		</ul>
 
 		<div class="fc-drawer-cta">

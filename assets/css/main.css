@@ -51,6 +51,15 @@ html {
 	scroll-behavior: smooth;
 }
 
+#katalog-pelatihan,
+#section-sertifikasi,
+#section-non-sertifikasi,
+#tentang-kami,
+#fc-kontak,
+#fc-site-footer {
+	scroll-margin-top: 84px;
+}
+
 body {
 	margin: 0;
 	font-family: var(--fc-font-sans);
