@@ -28,6 +28,7 @@ if ( ! defined( 'FC_THEME_URI' ) ) {
 $fc_includes = array(
 	'/inc/setup.php',
 	'/inc/enqueue.php',
+	'/inc/template-helpers.php',
 	'/inc/cpt-pelatihan.php',
 	'/inc/meta-pelatihan.php',
 	'/inc/cpt-pendaftaran.php',
