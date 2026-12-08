@@ -565,6 +565,194 @@
 		}
 	}
 
+	function initMultiStepForm() {
+		var form = document.getElementById('fc-multistep-form');
+		if (!form || typeof fcThemeConfig === 'undefined') {
+			return;
+		}
+
+		var wrapper = document.getElementById('fc-multistep-wrapper');
+		var successPane = document.getElementById('fc-ms-success');
+		var stepCounter = document.getElementById('fc-step-counter');
+		var stepSubtitle = document.getElementById('fc-step-subtitle');
+		var segments = document.querySelectorAll('#fc-progress-segments .fc-progress-seg');
+		var panes = form.querySelectorAll('.fc-step-pane');
+		var alertBox = document.getElementById('fc-ms-form-alert');
+		var submitBtn = document.getElementById('fc-ms-submit-btn');
+		var resetBtn = document.getElementById('fc-ms-reset-btn');
+
+		var stepTitles = {
+			1: 'Kebutuhan Pelatihan',
+			2: 'Data Kontak PIC',
+			3: 'Jadwal & Konfirmasi'
+		};
+
+		var currentStep = 1;
+
+		function updateSummary() {
+			var judulVal = (form.querySelector('[name="judul_pelatihan"]') || {}).value || '-';
+			var persVal = (form.querySelector('[name="perusahaan"]') || {}).value || '-';
+			var namaVal = (form.querySelector('[name="nama"]') || {}).value || '';
+			var hpVal = (form.querySelector('[name="hp"]') || {}).value || '';
+
+			var elJudul = form.querySelector('[data-summary="judul_pelatihan"]');
+			var elPers = form.querySelector('[data-summary="perusahaan"]');
+			var elPic = form.querySelector('[data-summary="pic"]');
+
+			if (elJudul) elJudul.textContent = judulVal || '-';
+			if (elPers) elPers.textContent = persVal || '-';
+			if (elPic) elPic.textContent = (namaVal ? namaVal : '-') + (hpVal ? ' (' + hpVal + ')' : '');
+		}
+
+		function goToStep(stepNumber) {
+			currentStep = stepNumber;
+			panes.forEach(function (pane) {
+				var paneStep = parseInt(pane.getAttribute('data-step'), 10);
+				if (paneStep === stepNumber) {
+					pane.hidden = false;
+					pane.classList.add('is-active');
+				} else {
+					pane.hidden = true;
+					pane.classList.remove('is-active');
+				}
+			});
+
+			segments.forEach(function (seg) {
+				var segNum = parseInt(seg.getAttribute('data-step-seg'), 10);
+				seg.classList.toggle('is-done', segNum < stepNumber);
+				seg.classList.toggle('is-active', segNum <= stepNumber);
+			});
+
+			if (stepCounter) {
+				stepCounter.textContent = 'Langkah ' + stepNumber + ' dari 3';
+			}
+			if (stepSubtitle) {
+				stepSubtitle.textContent = stepTitles[stepNumber] || '';
+			}
+			if (stepNumber === 3) {
+				updateSummary();
+			}
+		}
+
+		function validateStep(stepNumber) {
+			var pane = form.querySelector('.fc-step-pane[data-step="' + stepNumber + '"]');
+			if (!pane) return true;
+			var fields = pane.querySelectorAll('input, select, textarea');
+			var valid = true;
+
+			fields.forEach(function (field) {
+				var msg = window.fcValidateInput(field);
+				window.fcSetFieldError(form, field.getAttribute('name'), msg);
+				if (msg) valid = false;
+			});
+
+			return valid;
+		}
+
+		// Real-time blur & input validation
+		form.querySelectorAll('input, select, textarea').forEach(function (el) {
+			el.addEventListener('blur', function () {
+				var msg = window.fcValidateInput(el);
+				window.fcSetFieldError(form, el.getAttribute('name'), msg);
+			});
+			el.addEventListener('input', function () {
+				var group = el.closest('.fc-form-group');
+				if (group && group.classList.contains('has-error')) {
+					var msg = window.fcValidateInput(el);
+					window.fcSetFieldError(form, el.getAttribute('name'), msg);
+				}
+			});
+		});
+
+		form.querySelectorAll('.fc-next-step').forEach(function (btn) {
+			btn.addEventListener('click', function () {
+				if (!validateStep(currentStep)) {
+					window.fcToast('Lengkapi data wajib pada langkah ini sebelum melanjutkan.', 'error');
+					return;
+				}
+				var next = parseInt(btn.getAttribute('data-next'), 10);
+				goToStep(next);
+			});
+		});
+
+		form.querySelectorAll('.fc-prev-step').forEach(function (btn) {
+			btn.addEventListener('click', function () {
+				var prev = parseInt(btn.getAttribute('data-prev'), 10);
+				goToStep(prev);
+			});
+		});
+
+		form.addEventListener('submit', function (e) {
+			e.preventDefault();
+			if (!validateStep(1)) {
+				goToStep(1);
+				window.fcToast('Periksa kembali data pelatihan pada Langkah 1.', 'error');
+				return;
+			}
+			if (!validateStep(2)) {
+				goToStep(2);
+				window.fcToast('Periksa kembali data kontak PIC pada Langkah 2.', 'error');
+				return;
+			}
+
+			if (submitBtn) {
+				submitBtn.disabled = true;
+				submitBtn.querySelector('.fc-btn-label').textContent = 'Mengirim...';
+			}
+			if (alertBox) alertBox.hidden = true;
+
+			var body = new FormData(form);
+			body.append('action', 'fc_submit_pendaftaran');
+			body.append('nonce', fcThemeConfig.nonce || '');
+
+			fetch(fcThemeConfig.ajaxUrl, {
+				method: 'POST',
+				credentials: 'same-origin',
+				body: body
+			})
+				.then(function (res) { return res.json(); })
+				.then(function (json) {
+					if (!json || !json.success) {
+						var errMsg = (json && json.data && json.data.message) ? json.data.message : 'Gagal mengirim pendaftaran.';
+						if (alertBox) {
+							alertBox.className = 'fc-form-alert is-error';
+							alertBox.textContent = errMsg;
+							alertBox.hidden = false;
+						}
+						window.fcToast(errMsg, 'error');
+						return;
+					}
+
+					var okMsg = json.data.message || 'Pendaftaran berhasil dikirim!';
+					var successText = document.getElementById('fc-ms-success-text');
+					if (successText) {
+						successText.textContent = okMsg + ' (No. Registrasi #' + json.data.registration_id + ')';
+					}
+					if (wrapper) wrapper.hidden = true;
+					if (successPane) successPane.hidden = false;
+					window.fcToast(okMsg, 'success');
+				})
+				.catch(function () {
+					window.fcToast('Terjadi kesalahan jaringan. Silakan coba kembali.', 'error');
+				})
+				.finally(function () {
+					if (submitBtn) {
+						submitBtn.disabled = false;
+						submitBtn.querySelector('.fc-btn-label').textContent = 'Kirim Pendaftaran';
+					}
+				});
+		});
+
+		if (resetBtn) {
+			resetBtn.addEventListener('click', function () {
+				form.reset();
+				if (wrapper) wrapper.hidden = false;
+				if (successPane) successPane.hidden = true;
+				goToStep(1);
+			});
+		}
+	}
+
 	document.addEventListener('DOMContentLoaded', function () {
 		document.documentElement.classList.add('fc-js-ready');
 		initHeaderScroll();
@@ -572,5 +760,6 @@
 		initSearchModal();
 		initCatalogFilterAndPagination();
 		initDetailPageInteractions();
+		initMultiStepForm();
 	});
 })();

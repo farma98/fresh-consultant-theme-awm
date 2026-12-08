@@ -1641,3 +1641,272 @@ textarea {
 		text-align: left;
 	}
 }
+
+
+/* =========================================================
+   DESIGN 1.3 — MULTI-STEP PENDAFTARAN
+   ========================================================= */
+.fc-pendaftaran-page {
+	padding-block: 48px 72px;
+	background-color: #ffffff;
+}
+
+.fc-split-card {
+	display: grid;
+	grid-template-columns: 350px minmax(0, 1fr);
+	border-radius: 20px;
+	overflow: hidden;
+	background-color: #ffffff;
+	border: 1px solid var(--fc-border);
+	box-shadow: var(--fc-shadow-md);
+}
+
+.fc-split-left {
+	background-color: var(--fc-navy-950);
+	color: #ffffff;
+	padding: 36px 28px 0;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 24px;
+}
+
+.fc-split-left-copy h1 {
+	margin: 0 0 12px;
+	font-size: clamp(24px, 2.5vw, 30px);
+	font-weight: 700;
+	line-height: 1.25;
+	color: #ffffff;
+}
+
+.fc-split-left-copy p {
+	margin: 0;
+	font-size: 14.5px;
+	color: #cbd5e1;
+}
+
+.fc-split-left-art {
+	display: flex;
+	justify-content: center;
+	align-items: flex-end;
+	margin-top: auto;
+}
+
+.fc-split-left-art img {
+	width: 100%;
+	max-width: 290px;
+}
+
+.fc-split-right {
+	padding: 36px 40px;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+}
+
+.fc-ms-heading {
+	margin: 0 0 20px;
+	font-size: 22px;
+	font-weight: 700;
+	color: var(--fc-text-primary);
+}
+
+.fc-progress-block {
+	margin-bottom: 26px;
+}
+
+.fc-progress-segments {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 8px;
+	margin-bottom: 10px;
+}
+
+.fc-progress-seg {
+	height: 5px;
+	border-radius: var(--fc-radius-pill);
+	background-color: var(--fc-border);
+	transition: background-color 0.3s ease;
+}
+
+.fc-progress-seg.is-active,
+.fc-progress-seg.is-done {
+	background-color: var(--fc-success);
+}
+
+.fc-progress-meta {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	font-size: 12.5px;
+	color: var(--fc-text-muted);
+	font-weight: 500;
+}
+
+.fc-step-section-title {
+	margin: 0 0 18px;
+	padding-bottom: 12px;
+	border-bottom: 1px solid var(--fc-border);
+	font-size: 16px;
+	font-weight: 700;
+	color: var(--fc-blue-700);
+}
+
+.fc-step-pane {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	animation: fcFadeSlide 0.28s ease;
+}
+
+.fc-step-pane[hidden] {
+	display: none;
+}
+
+@keyframes fcFadeSlide {
+	from {
+		opacity: 0;
+		transform: translateX(10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+.fc-ms-grid-2 {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 16px;
+}
+
+.fc-step-actions {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-top: 12px;
+}
+
+.fc-step-actions.is-end {
+	justify-content: flex-end;
+}
+
+.fc-btn-outline {
+	background-color: #ffffff;
+	color: var(--fc-text-primary);
+	border-color: var(--fc-border);
+}
+
+.fc-btn-outline:hover {
+	border-color: var(--fc-blue-600);
+	color: var(--fc-blue-700);
+}
+
+.fc-ms-summary {
+	background-color: var(--fc-surface-muted);
+	border: 1px solid var(--fc-border);
+	border-radius: var(--fc-radius-md);
+	padding: 14px 18px;
+}
+
+.fc-ms-summary h4 {
+	margin: 0 0 10px;
+	font-size: 13.5px;
+	font-weight: 700;
+	color: var(--fc-text-primary);
+}
+
+.fc-summary-dl {
+	margin: 0;
+	display: grid;
+	gap: 6px;
+	font-size: 13px;
+}
+
+.fc-summary-dl > div {
+	display: grid;
+	grid-template-columns: 110px 1fr;
+	gap: 8px;
+}
+
+.fc-summary-dl dt {
+	color: var(--fc-text-muted);
+	font-weight: 500;
+}
+
+.fc-summary-dl dd {
+	margin: 0;
+	color: var(--fc-text-primary);
+	font-weight: 600;
+}
+
+.fc-ms-success {
+	text-align: center;
+	padding: 28px 16px;
+}
+
+.fc-ms-success[hidden] {
+	display: none;
+}
+
+.fc-success-icon {
+	width: 68px;
+	height: 68px;
+	border-radius: 50%;
+	background-color: #ecfdf5;
+	color: var(--fc-success);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	margin-bottom: 16px;
+}
+
+.fc-ms-success h3 {
+	margin: 0 0 10px;
+	font-size: 22px;
+	color: var(--fc-text-primary);
+}
+
+.fc-ms-success p {
+	margin: 0 auto 24px;
+	max-width: 460px;
+	font-size: 14px;
+	color: var(--fc-text-secondary);
+}
+
+.fc-success-actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 12px;
+}
+
+@media (max-width: 960px) {
+	.fc-split-card {
+		grid-template-columns: 1fr;
+	}
+
+	.fc-split-left {
+		padding: 28px 24px 0;
+	}
+
+	.fc-split-left-art img {
+		max-width: 210px;
+	}
+
+	.fc-split-right {
+		padding: 28px 24px;
+	}
+}
+
+@media (max-width: 640px) {
+	.fc-ms-grid-2 {
+		grid-template-columns: 1fr;
+	}
+
+	.fc-step-actions {
+		flex-direction: column-reverse;
+		align-items: stretch;
+	}
+}
